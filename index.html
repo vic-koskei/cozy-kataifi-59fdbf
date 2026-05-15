@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Victor Kipkirui Koskei — Urban & Regional Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F4EF;
+    --earth: #2C2416;
+    --forest: #1E4033;
+    --moss: #3A6B52;
+    --sand: #C8B89A;
+    --clay: #A0552A;
+    --light: #FDFBF8;
+    --muted: #7A6E62;
+    --accent: #D4A853;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--earth);
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 5vw;
+    background: rgba(253,251,248,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(200,184,154,0.3);
+  }
+  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.1rem; letter-spacing: 0.02em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 0.85rem; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--forest); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-text {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8vw 6vw 8vw 8vw;
+    background: var(--cream);
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--clay); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::after { content: ''; display: block; width: 40px; height: 1px; background: var(--clay); }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.05;
+    color: var(--earth);
+    margin-bottom: 1.5rem;
+  }
+  h1 em { font-style: italic; color: var(--forest); }
+  .hero-desc {
+    font-size: 1.05rem; color: var(--muted); max-width: 420px;
+    margin-bottom: 2.5rem; line-height: 1.8;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    padding: 0.75rem 1.75rem; font-size: 0.85rem; letter-spacing: 0.06em;
+    text-transform: uppercase; text-decoration: none; font-family: 'DM Sans', sans-serif;
+    transition: all 0.25s; cursor: pointer; border: none; font-weight: 500;
+  }
+  .btn-primary { background: var(--forest); color: #fff; }
+  .btn-primary:hover { background: var(--earth); }
+  .btn-outline { background: transparent; color: var(--forest); border: 1.5px solid var(--forest); }
+  .btn-outline:hover { background: var(--forest); color: #fff; }
+
+  .hero-visual {
+    background: var(--forest);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-visual::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 40px,
+      rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 41px
+    );
+  }
+  .hero-stats { position: relative; z-index: 1; }
+  .stat { margin-bottom: 2.5rem; }
+  .stat-num {
+    font-family: 'DM Serif Display', serif; font-size: 3.5rem;
+    color: var(--accent); line-height: 1;
+  }
+  .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.25rem; }
+  .hero-tag {
+    position: absolute; top: 3rem; right: 3rem;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.7); padding: 0.5rem 1rem;
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 8vw; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--clay); margin-bottom: 1rem;
+  }
+  h2 { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); color: var(--earth); margin-bottom: 2.5rem; }
+
+  /* ABOUT */
+  #about { background: var(--light); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-body { font-size: 1.05rem; color: var(--muted); line-height: 1.9; }
+  .about-body p + p { margin-top: 1.25rem; }
+  .about-highlights { display: flex; flex-direction: column; gap: 1.25rem; }
+  .highlight-card {
+    border-left: 3px solid var(--moss);
+    padding: 1rem 1.25rem;
+    background: var(--cream);
+  }
+  .highlight-card strong { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--forest); margin-bottom: 0.25rem; }
+  .highlight-card span { font-size: 0.92rem; color: var(--muted); }
+
+  /* SKILLS */
+  #skills { background: var(--cream); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+  .skill-card {
+    background: var(--light); padding: 1.75rem;
+    border: 1px solid rgba(200,184,154,0.4);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--moss); transform: translateY(-3px); }
+  .skill-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+  .skill-card h3 { font-size: 0.95rem; font-weight: 500; color: var(--earth); margin-bottom: 0.5rem; }
+  .skill-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* PROJECTS */
+  #projects { background: var(--light); }
+  .projects-list { display: flex; flex-direction: column; gap: 2rem; }
+  .project-card {
+    display: grid; grid-template-columns: auto 1fr;
+    gap: 2rem; padding: 2rem;
+    border: 1px solid rgba(200,184,154,0.4);
+    transition: border-color 0.2s;
+    align-items: start;
+  }
+  .project-card:hover { border-color: var(--moss); }
+  .project-num {
+    font-family: 'DM Serif Display', serif; font-size: 3rem;
+    color: rgba(200,184,154,0.5); line-height: 1;
+  }
+  .project-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+  .tag {
+    font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.25rem 0.65rem;
+    background: var(--cream); color: var(--forest);
+    border: 1px solid rgba(58,107,82,0.3);
+  }
+  .project-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--earth); margin-bottom: 0.75rem; }
+  .project-card p { font-size: 0.92rem; color: var(--muted); line-height: 1.75; }
+
+  /* RESEARCH */
+  #research { background: var(--forest); }
+  #research .section-label { color: var(--accent); }
+  #research h2 { color: #fff; }
+  .research-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 2.5rem;
+    max-width: 780px;
+  }
+  .research-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: #fff; margin-bottom: 1rem; line-height: 1.3; }
+  .research-card p { font-size: 0.95rem; color: rgba(255,255,255,0.6); line-height: 1.8; }
+  .research-card .supervisor { margin-top: 1.5rem; font-size: 0.8rem; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* EDUCATION */
+  #education { background: var(--cream); }
+  .edu-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .edu-item {
+    display: grid; grid-template-columns: 120px 1fr;
+    gap: 2rem; padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(200,184,154,0.4);
+  }
+  .edu-year { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 0.2rem; }
+  .edu-item h3 { font-size: 1rem; font-weight: 500; color: var(--earth); }
+  .edu-item p { font-size: 0.88rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* CONTACT */
+  #contact { background: var(--earth); text-align: center; }
+  #contact .section-label { color: var(--accent); }
+  #contact h2 { color: #fff; }
+  #contact p { font-size: 1rem; color: rgba(255,255,255,0.55); max-width: 500px; margin: 0 auto 2.5rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .contact-link {
+    padding: 0.75rem 1.5rem; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none; border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.75);
+    transition: all 0.2s;
+  }
+  .contact-link:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem; font-size: 0.8rem;
+    color: var(--muted); border-top: 1px solid rgba(200,184,154,0.3);
+    background: var(--light);
+  }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { min-height: 280px; flex-direction: row; align-items: center; justify-content: space-around; }
+    .stat { margin-bottom: 0; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .project-card { grid-template-columns: 1fr; gap: 0.5rem; }
+    .project-num { font-size: 1.5rem; }
+    .edu-item { grid-template-columns: 1fr; gap: 0.25rem; }
+    nav { padding: 1rem 4vw; }
+    .nav-links { gap: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Victor Koskei</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Urban & Regional Planner</div>
+    <h1>Shaping <em>sustainable</em> cities & communities</h1>
+    <p class="hero-desc">
+      Nairobi-based planner bridging spatial analysis, GIS technology,
+      and community engagement to design inclusive, resilient urban futures.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-tag">Kenya · East Africa</div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Years of fieldwork</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Planning projects</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">BA</div>
+        <div class="stat-label">Urban & Regional Planning — Maseno University</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <h2>Planner. Analyst. Problem Solver.</h2>
+  <div class="about-grid">
+    <div class="about-body">
+      <p>
+        I am a dynamic urban and regional planning graduate from Maseno University, currently
+        working as an intern with Kenya's State Department of Housing and Urban Development
+        on the Affordable Housing Programme in Baringo County.
+      </p>
+      <p>
+        My practice sits at the intersection of people, place, and technology. I combine
+        traditional planning methods — site analysis, policy review, stakeholder engagement —
+        with cutting-edge digital tools like GIS, remote sensing, and mobile data collection
+        to deliver evidence-based, community-centred solutions.
+      </p>
+      <p>
+        I am passionate about sustainable settlement design, land use equity, and building
+        planning systems that serve the most vulnerable communities. I am actively seeking
+        postgraduate opportunities that will deepen my expertise in climate-resilient
+        urban planning.
+      </p>
+    </div>
+    <div class="about-highlights">
+      <div class="highlight-card">
+        <strong>Current Role</strong>
+        <span>Urban Planning Intern, Affordable Housing Programme — State Dept. of Housing & Urban Development, Kenya (Jan 2026 – Present)</span>
+      </div>
+      <div class="highlight-card">
+        <strong>Education</strong>
+        <span>BA Urban & Regional Planning, Second Class Honours (Upper Division) — Maseno University, 2019–2023</span>
+      </div>
+      <div class="highlight-card">
+        <strong>Academic Interest</strong>
+        <span>Climate-resilient urban planning, sustainable land use, spatial equity, and GIS-based planning support systems</span>
+      </div>
+      <div class="highlight-card">
+        <strong>Location</strong>
+        <span>Nairobi, Kenya — open to international academic opportunities</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Technical Skills</div>
+  <h2>Tools & Capabilities</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🗺️</div>
+      <h3>GIS & Spatial Analysis</h3>
+      <p>ArcGIS and QGIS for cartographic production, spatial data analysis, and planning decision support.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📱</div>
+      <h3>Field Data Collection</h3>
+      <p>Kobo Collect, GPS tools, questionnaire administration, focus group discussions, and observation checklists.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <h3>Data Analysis</h3>
+      <p>SPSS for statistical analysis and Excel for data cleaning, processing, and reporting on planning surveys.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🏙️</div>
+      <h3>Urban & Regional Planning</h3>
+      <p>Site planning, land use analysis, zoning review, development proposals, and sustainable settlement design.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📄</div>
+      <h3>Planning Documentation</h3>
+      <p>Reconnaissance reports, project milestone documentation, site records, and policy framework analysis.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤝</div>
+      <h3>Stakeholder Coordination</h3>
+      <p>Engaging contractors, technical teams, local administration, community members, and government agencies.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Experience & Projects</div>
+  <h2>Selected Work</h2>
+  <div class="projects-list">
+
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div>
+        <div class="project-meta">
+          <span class="tag">Housing</span>
+          <span class="tag">Construction Planning</span>
+          <span class="tag">2026 – Present</span>
+        </div>
+        <h3>Affordable Housing Programme — Emining TTI Student Village</h3>
+        <p>Supporting the design and construction monitoring of student village hostels for Emining Technical Training Institute in Mogotio Constituency, Baringo County. Responsibilities span site planning, field inspections, progress documentation, infrastructure monitoring, and stakeholder coordination between contractors, technical teams, and local administration.</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div>
+        <div class="project-meta">
+          <span class="tag">Agriculture</span>
+          <span class="tag">Compliance Monitoring</span>
+          <span class="tag">Sept 2025</span>
+        </div>
+        <h3>AUDR Coffee Compliance Project — Field Data Collection</h3>
+        <p>Collected and verified compliance data from coffee farmers and cooperatives across production zones. Utilised Kobo Collect and GPS tools for accurate georeferenced data collection. Engaged farmers and cooperative stakeholders on agricultural practices, sustainability standards, and reporting for monitoring and evaluation.</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div>
+        <div class="project-meta">
+          <span class="tag">Social Protection</span>
+          <span class="tag">Enumeration</span>
+          <span class="tag">Oct – Nov 2024</span>
+        </div>
+        <h3>Household Data Survey — State Department for Social Protection</h3>
+        <p>Conducted household-level data collection for social protection initiatives across Nairobi. Used Kobo Collect and GPS tools to georeference respondents and ensure data quality. Engaged community members with sensitivity to confidentiality and ethical standards, reporting daily progress to supervisors.</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">04</div>
+      <div>
+        <div class="project-meta">
+          <span class="tag">Regional Planning</span>
+          <span class="tag">Fieldwork</span>
+          <span class="tag">Feb – Mar 2023</span>
+        </div>
+        <h3>Regional Studio — Bunyala Sub-County</h3>
+        <p>Led reconnaissance survey and data collection across Bunyala Sub-County, capturing physical, social, economic, and environmental characteristics. Analysed legal and policy frameworks, administered questionnaires via Kobo Collect, and contributed to a regional plan proposal with land use and conservation recommendations.</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">05</div>
+      <div>
+        <div class="project-meta">
+          <span class="tag">GIS</span>
+          <span class="tag">Zoning & Permits</span>
+          <span class="tag">Jul – Sept 2022</span>
+        </div>
+        <h3>Industrial Attachment — Kericho County Lands Department</h3>
+        <p>Assisted in urban and regional surveys, zoning regulation reviews, and permit processing. Produced GIS maps and spatial data to support land-use decision-making. Participated in sustainability-focused projects including green building design and renewable energy integration.</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">06</div>
+      <div>
+        <div class="project-meta">
+          <span class="tag">Urban Design</span>
+          <span class="tag">Sustainability</span>
+          <span class="tag">Jul 2022</span>
+        </div>
+        <h3>Urban Studio — Ndhiwa Town</h3>
+        <p>Contributed to a sustainable urban development project focused on green spaces and eco-friendly urban design. Applied GIS for spatial mapping and analysis. Collaborated in a multidisciplinary team to develop strategies for vibrant, sustainable community spaces.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-label">Research</div>
+  <h2>Academic Publication</h2>
+  <div class="research-card">
+    <h3>Assessing Land Size and Land Use for Sustainable Livelihood Security in Coffee-Growing Zones: A Case of Chilchila Ward, Kipkelion West Sub-County, Kericho County</h3>
+    <p>
+      This research examined the relationship between land parcel size, land use patterns, and
+      livelihood security outcomes in a smallholder coffee-growing community in Kericho County, Kenya.
+      Employing mixed-methods field research including GPS surveys, household questionnaires, and GIS
+      spatial analysis, the study generated policy-relevant insights on agricultural land management
+      and sustainable rural livelihoods.
+    </p>
+    <div class="supervisor">Supervised by Dr. George G. Wagah — Maseno University</div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Education</div>
+  <h2>Academic Background</h2>
+  <div class="edu-list">
+    <div class="edu-item">
+      <div class="edu-year">2019 – 2023</div>
+      <div>
+        <h3>Bachelor of Arts — Urban and Regional Planning</h3>
+        <p>Maseno University &nbsp;·&nbsp; Second Class Honours (Upper Division)</p>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">2015 – 2018</div>
+      <div>
+        <h3>Kenya Certificate of Secondary Education</h3>
+        <p>Londiani Boys High School &nbsp;·&nbsp; Grade B−</p>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">2007 – 2014</div>
+      <div>
+        <h3>Kenya Certificate of Primary Education</h3>
+        <p>Victory Junior School – Lelu &nbsp;·&nbsp; Score: 338</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get in Touch</div>
+  <h2>Let's Connect</h2>
+  <p>Open to postgraduate opportunities, research collaborations, and planning projects across East Africa and beyond.</p>
+  <div class="contact-links">
+    <a href="mailto:vicarapkirui@gmail.com" class="contact-link">✉ vicarapkirui@gmail.com</a>
+    <a href="tel:+254792986121" class="contact-link">📞 +254 792 986 121</a>
+    <a href="https://www.linkedin.com/in/kipkirui-k-a71522200" target="_blank" class="contact-link">LinkedIn Profile</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Victor Kipkirui Koskei — Urban & Regional Planner, Nairobi, Kenya</p>
+</footer>
+
+</body>
+</html>
